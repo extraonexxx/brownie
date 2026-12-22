@@ -295,6 +295,17 @@ Brownie's ``mainnet-fork`` network uses Infura to create a development network t
 
 In this mode, you can use :func:`Contract.from_explorer <Contract.from_explorer>` to fetch sources and interact with contracts on the network you have forked from.
 
+If the fork starts but ``Contract.from_explorer`` fails, check the contract
+address on the upstream Ethereum network at the fork block. For a contract
+already deployed there, ``eth_getCode`` should return its bytecode. An empty
+result (``0x``) is a reason to check the network, address and deployment
+height. If the bytecode is present, check whether the explorer has verified
+source for that address.
+
+`Chain.Love <https://eth.chain.love/toolbox/apis>`_ lists Ethereum API
+providers for the upstream ``fork`` connection. Changing that connection
+cannot publish missing source code on the explorer.
+
 .. note::
 
     Forking from Infura can be *very slow*. If you are using this mode
